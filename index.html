@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DirectCare | Healthcare. Reimagined.</title>
+    <meta
+      name="description"
+      content="DirectCare helps patients discover the right specialist instantly and connect directly without intermediaries."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <div class="ambient ambient-one"></div>
+      <div class="ambient ambient-two"></div>
+      <header class="site-header">
+        <a class="brand" href="#hero">
+          <span class="brand-mark">D</span>
+          <span class="brand-text">DirectCare</span>
+        </a>
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="#assistant">Healthcare IQ</a>
+          <a href="#navigator">Body Navigator</a>
+          <a href="#journey">Journey Map</a>
+          <a href="#specialists">Specialists</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero section" id="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">Healthcare intelligence platform</p>
+            <h1>Healthcare.<br />Reimagined.</h1>
+            <p class="hero-lede">What can we help you with today?</p>
+            <div class="command-bar glass-panel">
+              <div class="command-icon">&#8984;</div>
+              <label class="sr-only" for="symptom-input">Describe your symptoms</label>
+              <input
+                id="symptom-input"
+                type="text"
+                autocomplete="off"
+                placeholder="Describe your symptoms..."
+              />
+              <button class="command-submit" id="analyze-btn" type="button">Analyze</button>
+            </div>
+            <div class="prompt-examples" aria-label="Symptom examples">
+              <button class="example-pill" type="button" data-example="My knee hurts while running">
+                My knee hurts while running
+              </button>
+              <button class="example-pill" type="button" data-example="I've had migraines for two weeks">
+                I've had migraines for two weeks
+              </button>
+              <button class="example-pill" type="button" data-example="I have lower back pain">
+                I have lower back pain
+              </button>
+              <button class="example-pill" type="button" data-example="Stomach pain after eating">
+                Stomach pain after eating
+              </button>
+            </div>
+            <div class="hero-signals">
+              <div class="signal glass-panel">
+                <span class="signal-label">Feels like</span>
+                <strong>Your healthcare copilot</strong>
+              </div>
+              <div class="signal glass-panel">
+                <span class="signal-label">Connects you to</span>
+                <strong>The right specialist directly</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="assistant-card glass-panel floating-card" id="assistant-card">
+              <div class="card-topline">
+                <span>Healthcare IQ</span>
+                <span class="status-pill" id="urgency-pill">Moderate urgency</span>
+              </div>
+              <h2 id="iq-specialist">Orthopedics</h2>
+              <p id="iq-summary">
+                Knee pain while running often points to sports-related strain. DirectCare narrows
+                the next best specialist and what happens after.
+              </p>
+              <dl class="iq-grid">
+                <div>
+                  <dt>Consultation</dt>
+                  <dd id="iq-cost">$90 - $140</dd>
+                </div>
+                <div>
+                  <dt>Recovery</dt>
+                  <dd id="iq-recovery">2 - 6 weeks</dd>
+                </div>
+                <div>
+                  <dt>Next step</dt>
+                  <dd id="iq-next-step">Sports orthopedic consult</dd>
+                </div>
+                <div>
+                  <dt>Availability</dt>
+                  <dd id="iq-availability">2 specialists today</dd>
+                </div>
+              </dl>
+              <div class="condition-stack">
+                <span class="stack-label">Possible conditions</span>
+                <div class="condition-list" id="hero-condition-list">
+                  <button class="condition-tag active" type="button" data-condition="Runner's Knee">
+                    Runner's Knee
+                  </button>
+                  <button class="condition-tag" type="button" data-condition="Ligament Strain">
+                    Ligament Strain
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="micro-card glass-panel micro-card-left">
+              <span class="micro-label">Specialty Recommended</span>
+              <strong id="micro-specialty">Orthopedics</strong>
+              <p id="micro-note">98% specialist match based on your symptoms.</p>
+            </div>
+
+            <div class="micro-card glass-panel micro-card-right">
+              <span class="micro-label">Available Today</span>
+              <strong id="micro-availability">Dr Rajesh Kumar</strong>
+              <p id="micro-language">English, Hindi</p>
+            </div>
+
+            <div class="orbital orbital-one"></div>
+            <div class="orbital orbital-two"></div>
+          </div>
+        </section>
+
+        <section class="section intelligence-section" id="assistant">
+          <div class="section-heading">
+            <p class="eyebrow">Instant clarity</p>
+            <h2>Healthcare IQ turns uncertainty into a plan.</h2>
+            <p>
+              Patients do not need more directories. They need fast reasoning, a likely next step,
+              a realistic cost range, and a direct path to the specialist who can help.
+            </p>
+          </div>
+
+          <div class="insight-layout">
+            <article class="glass-panel insight-panel">
+              <div class="panel-header">
+                <span>AI-generated guidance card</span>
+                <button class="panel-link" id="refresh-insight" type="button">Refresh insight</button>
+              </div>
+              <div class="insight-card">
+                <div class="insight-main">
+                  <p class="insight-kicker" id="insight-kicker">Recommended specialist</p>
+                  <h3 id="insight-specialist">Orthopedics</h3>
+                  <p id="insight-description">
+                    Your pattern suggests a movement-related knee issue. Start with a sports
+                    orthopedist to avoid unnecessary detours.
+                  </p>
+                </div>
+                <div class="insight-metrics">
+                  <div class="metric">
+                    <span>Consult cost</span>
+                    <strong id="insight-cost">$90 - $140</strong>
+                  </div>
+                  <div class="metric">
+                    <span>Urgency</span>
+                    <strong id="insight-urgency">Moderate</strong>
+                  </div>
+                  <div class="metric">
+                    <span>Recovery estimate</span>
+                    <strong id="insight-recovery">2 - 6 weeks</strong>
+                  </div>
+                  <div class="metric">
+                    <span>Next steps</span>
+                    <strong id="insight-next">Consult + mobility exam</strong>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="glass-panel response-panel">
+              <div class="panel-header">
+                <span>Interactive assistant</span>
+                <span class="status-live">Live recommendations</span>
+              </div>
+              <div class="response-columns">
+                <div>
+                  <p class="response-label">Specialty recommended</p>
+                  <h3 id="response-specialty">Orthopedics</h3>
+                </div>
+                <div>
+                  <p class="response-label">Possible conditions</p>
+                  <ul class="check-list" id="response-conditions">
+                    <li>Runner's Knee</li>
+                    <li>Ligament Strain</li>
+                  </ul>
+                </div>
+                <div>
+                  <p class="response-label">Recommended doctors</p>
+                  <ul class="doctor-mini-list" id="response-doctors">
+                    <li>Dr Rajesh Kumar</li>
+                    <li>Dr Priya Sharma</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section navigator-section" id="navigator">
+          <div class="section-heading split-heading">
+            <div>
+              <p class="eyebrow">Human anatomy navigator</p>
+              <h2>Click where it hurts. See the right specialist instantly.</h2>
+            </div>
+            <p>
+              This is designed to feel fluid and intuitive, like exploring a premium health app.
+              Each area updates the specialist match, possible conditions, and next step.
+            </p>
+          </div>
+
+          <div class="navigator-layout">
+            <div class="glass-panel body-panel">
+              <div class="body-shell">
+                <div class="body-silhouette">
+                  <button class="body-hotspot hotspot-head" type="button" data-area="Head">Head</button>
+                  <button class="body-hotspot hotspot-eyes" type="button" data-area="Eyes">Eyes</button>
+                  <button class="body-hotspot hotspot-ears" type="button" data-area="Ears">Ears</button>
+                  <button class="body-hotspot hotspot-chest" type="button" data-area="Chest">Chest</button>
+                  <button class="body-hotspot hotspot-abdomen" type="button" data-area="Abdomen">Abdomen</button>
+                  <button class="body-hotspot hotspot-back" type="button" data-area="Back">Back</button>
+                  <button class="body-hotspot hotspot-knee active" type="button" data-area="Knee">Knee</button>
+                  <button class="body-hotspot hotspot-foot" type="button" data-area="Foot">Foot</button>
+                  <button class="body-hotspot hotspot-skin" type="button" data-area="Skin">Skin</button>
+                </div>
+              </div>
+              <div class="area-tabs" id="area-tabs">
+                <button class="area-pill" type="button" data-area="Head">Head</button>
+                <button class="area-pill" type="button" data-area="Eyes">Eyes</button>
+                <button class="area-pill" type="button" data-area="Ears">Ears</button>
+                <button class="area-pill" type="button" data-area="Chest">Chest</button>
+                <button class="area-pill" type="button" data-area="Abdomen">Abdomen</button>
+                <button class="area-pill" type="button" data-area="Back">Back</button>
+                <button class="area-pill active" type="button" data-area="Knee">Knee</button>
+                <button class="area-pill" type="button" data-area="Foot">Foot</button>
+                <button class="area-pill" type="button" data-area="Skin">Skin</button>
+              </div>
+            </div>
+
+            <div class="glass-panel navigator-results">
+              <div class="panel-header">
+                <span>Selected area</span>
+                <span id="selected-area">Knee</span>
+              </div>
+              <h3 id="area-specialty">Orthopedics</h3>
+              <p id="area-summary">
+                Movement-triggered knee pain typically benefits from a direct orthopedic sports
+                assessment instead of a generic physician loop.
+              </p>
+              <div class="area-grid">
+                <div>
+                  <span>Likely next step</span>
+                  <strong id="area-next-step">Movement exam + scan if needed</strong>
+                </div>
+                <div>
+                  <span>Typical consult fee</span>
+                  <strong id="area-consult-fee">$90 - $140</strong>
+                </div>
+              </div>
+              <div class="match-strip">
+                <span>Top match</span>
+                <strong id="area-top-doctor">Dr Rajesh Kumar</strong>
+                <p id="area-top-reason">Similar athletic knee cases treated this week.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section journey-section" id="journey">
+          <div class="section-heading">
+            <p class="eyebrow">Treatment journey visualizer</p>
+            <h2>See what treatment looks like before you even book.</h2>
+            <p>
+              DirectCare gives patients a clear path: symptoms, consultation, diagnostics,
+              treatment, and recovery, all expressed as a concise story instead of a maze.
+            </p>
+          </div>
+
+          <div class="journey-meta glass-panel">
+            <div>
+              <span>Condition focus</span>
+              <strong id="journey-condition">Runner's Knee</strong>
+            </div>
+            <div>
+              <span>Estimated timeline</span>
+              <strong id="journey-timeline">3 - 6 weeks</strong>
+            </div>
+            <div>
+              <span>Expected cost</span>
+              <strong id="journey-cost">$180 - $600</strong>
+            </div>
+            <div>
+              <span>Success rate</span>
+              <strong id="journey-success">92% with guided rehab</strong>
+            </div>
+          </div>
+
+          <div class="journey-flow" id="journey-flow">
+            <article class="journey-step glass-panel">
+              <span>Symptoms</span>
+              <h3 id="journey-symptoms">Pain under kneecap while running</h3>
+            </article>
+            <article class="journey-step glass-panel">
+              <span>Consultation</span>
+              <h3 id="journey-consultation">Sports orthopedist evaluation</h3>
+            </article>
+            <article class="journey-step glass-panel">
+              <span>Diagnostics</span>
+              <h3 id="journey-diagnostics">Mobility exam, X-ray only if needed</h3>
+            </article>
+            <article class="journey-step glass-panel">
+              <span>Treatment</span>
+              <h3 id="journey-treatment">Activity modification and rehab plan</h3>
+            </article>
+            <article class="journey-step glass-panel">
+              <span>Recovery</span>
+              <h3 id="journey-recovery-step">Return to running with strength progression</h3>
+            </article>
+          </div>
+        </section>
+
+        <section class="section comparison-section" id="comparison">
+          <div class="section-heading">
+            <p class="eyebrow">Healthcare without middlemen</p>
+            <h2>Most platforms create more steps. DirectCare removes them.</h2>
+          </div>
+
+          <div class="comparison-grid">
+            <article class="glass-panel comparison-card muted">
+              <span class="comparison-title">Traditional</span>
+              <div class="path-list">
+                <div>Patient</div>
+                <div>Call Center</div>
+                <div>Coordinator</div>
+                <div>Referral</div>
+                <div>Doctor</div>
+              </div>
+            </article>
+
+            <article class="glass-panel comparison-card featured">
+              <span class="comparison-title">DirectCare</span>
+              <div class="path-list direct-path">
+                <div>Patient</div>
+                <div>Specialist</div>
+              </div>
+              <p>
+                Direct matching, transparent expectations, and a clear treatment path without
+                getting routed through a slow administrative chain.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section specialists-section" id="specialists">
+          <div class="section-heading split-heading">
+            <div>
+              <p class="eyebrow">Specialist profiles</p>
+              <h2>Premium profiles built around trust and relevance.</h2>
+            </div>
+            <p>
+              Each profile explains why the specialist fits the case, not just who they are. The
+              match logic becomes part of the experience.
+            </p>
+          </div>
+
+          <div class="doctor-grid" id="doctor-grid">
+            <article class="doctor-card glass-panel active">
+              <div class="doctor-portrait portrait-one" aria-hidden="true">
+                <div class="portrait-bust"></div>
+              </div>
+              <div class="doctor-content">
+                <div class="doctor-header">
+                  <div>
+                    <h3>Dr Rajesh Kumar</h3>
+                    <p>Sports Orthopedic Surgeon</p>
+                  </div>
+                  <span class="match-badge">98% Match</span>
+                </div>
+                <ul class="doctor-stats">
+                  <li>MS Orthopedics, Fellowship in Sports Medicine</li>
+                  <li>14 years experience</li>
+                  <li>4,800+ patients treated</li>
+                  <li>Affiliations: Axis Sports Hospital, Nova Joint Center</li>
+                  <li>Languages: English, Hindi</li>
+                  <li>Availability: Today, 5:30 PM</li>
+                  <li>Consultation fee: $110</li>
+                </ul>
+                <div class="why-card">
+                  <span>Why this doctor?</span>
+                  <ul class="check-list compact">
+                    <li>Similar cases treated</li>
+                    <li>Available tomorrow</li>
+                    <li>Speaks your language</li>
+                    <li>Covered by your insurance</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+
+            <article class="doctor-card glass-panel">
+              <div class="doctor-portrait portrait-two" aria-hidden="true">
+                <div class="portrait-bust"></div>
+              </div>
+              <div class="doctor-content">
+                <div class="doctor-header">
+                  <div>
+                    <h3>Dr Priya Sharma</h3>
+                    <p>Rehabilitation & Musculoskeletal Specialist</p>
+                  </div>
+                  <span class="match-badge">95% Match</span>
+                </div>
+                <ul class="doctor-stats">
+                  <li>DNB PMR, Sports Rehab Specialist</li>
+                  <li>11 years experience</li>
+                  <li>3,900+ patients treated</li>
+                  <li>Affiliations: MotionLab Clinic, Horizon Rehab Institute</li>
+                  <li>Languages: English, Hindi, Punjabi</li>
+                  <li>Availability: Tomorrow, 10:00 AM</li>
+                  <li>Consultation fee: $95</li>
+                </ul>
+                <div class="why-card">
+                  <span>Why this doctor?</span>
+                  <ul class="check-list compact">
+                    <li>Strong post-injury recovery outcomes</li>
+                    <li>Lower consult fee</li>
+                    <li>Excellent for non-surgical pathways</li>
+                    <li>Flexible follow-up slots</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+
+            <article class="doctor-card glass-panel">
+              <div class="doctor-portrait portrait-three" aria-hidden="true">
+                <div class="portrait-bust"></div>
+              </div>
+              <div class="doctor-content">
+                <div class="doctor-header">
+                  <div>
+                    <h3>Dr Amina Shah</h3>
+                    <p>Advanced Joint Preservation Specialist</p>
+                  </div>
+                  <span class="match-badge">93% Match</span>
+                </div>
+                <ul class="doctor-stats">
+                  <li>FRCS, Joint Preservation & Arthroscopy</li>
+                  <li>16 years experience</li>
+                  <li>5,600+ patients treated</li>
+                  <li>Affiliations: Southbay Surgical Center, Elite Ortho Hub</li>
+                  <li>Languages: English, Urdu</li>
+                  <li>Availability: Thursday, 8:00 AM</li>
+                  <li>Consultation fee: $135</li>
+                </ul>
+                <div class="why-card">
+                  <span>Why this doctor?</span>
+                  <ul class="check-list compact">
+                    <li>Best for persistent or repeat injuries</li>
+                    <li>High diagnostic precision</li>
+                    <li>Fast imaging coordination</li>
+                    <li>Trusted by active adults and athletes</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
